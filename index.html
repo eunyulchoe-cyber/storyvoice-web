@@ -20,23 +20,59 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="intro.css">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23FBEFD9%22/%3E%3Cpath d=%22M14 20c7-3 13-2 18 2v26c-5-4-11-5-18-2z%22 fill=%22%23E8785A%22/%3E%3Cpath d=%22M50 20c-7-3-13-2-18 2v26c5-4 11-5 18-2z%22 fill=%22%23F2B544%22/%3E%3C/svg%3E">
 </head>
 <body>
-<header class="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="sv-mark" viewBox="0 0 96 96">
+    <path d="M48 86C40 78 26 75 12 79V43C26 39 40 41 48 49Z" style="fill:var(--coral)"/>
+    <path d="M48 86C56 78 70 75 84 79V43C70 39 56 41 48 49Z" style="fill:var(--honey)"/>
+    <path d="M48 49V86" style="fill:none;stroke:var(--mark-ink);stroke-width:2.2;stroke-linecap:round"/>
+    <path d="M42.2 33.1A9 9 0 0 1 53.8 33.1" style="fill:none;stroke:var(--mark-ink);stroke-width:3.4;stroke-linecap:round"/>
+    <path d="M37.1 27A17 17 0 0 1 58.9 27" style="fill:none;stroke:var(--mark-ink);stroke-width:3.4;stroke-linecap:round;stroke-opacity:.65"/>
+    <path d="M31.9 20.9A25 25 0 0 1 64.1 20.9" style="fill:none;stroke:var(--mark-ink);stroke-width:3.4;stroke-linecap:round;stroke-opacity:.38"/>
+    <path d="M82 12l2.4 6.6 6.6 2.4-6.6 2.4L82 30l-2.4-6.6L73 21l6.6-2.4z" style="fill:var(--honey)"/>
+  </symbol>
+  <g id="sv-wordmark"><path id="wl0" d="M558 -291Q563 -277 566 -260Q568 -242 568 -224Q568 -206 566 -188Q563 -171 559 -158Q543 -102 495 -64Q447 -27 386 -10Q324 7 258 2Q193 -3 142 -31Q110 -49 87 -75Q64 -101 48 -133Q42 -144 40 -158Q39 -173 43 -186Q47 -200 56 -210Q65 -221 81 -225Q91 -227 104 -227Q116 -227 128 -224Q140 -220 150 -212Q160 -205 166 -192Q177 -171 198 -154Q218 -136 241 -125Q274 -114 308 -116Q341 -118 368 -131Q396 -144 413 -166Q430 -189 430 -218Q430 -242 423 -258Q416 -273 404 -284Q391 -294 374 -301Q356 -308 335 -313Q311 -318 286 -320Q262 -322 237 -325Q212 -328 188 -333Q164 -338 141 -348Q95 -367 71 -406Q47 -445 42 -490Q38 -535 53 -580Q68 -624 101 -656Q133 -685 178 -698Q222 -710 276 -712Q306 -713 336 -710Q367 -707 396 -700Q424 -693 448 -682Q473 -671 491 -656Q504 -646 517 -630Q530 -613 537 -594Q544 -576 542 -559Q539 -542 520 -530Q504 -520 490 -522Q475 -523 462 -530Q449 -538 437 -548Q425 -558 415 -566Q388 -586 348 -593Q308 -600 273 -596Q251 -593 232 -586Q213 -579 200 -567Q186 -555 178 -538Q171 -520 173 -498Q174 -482 182 -471Q191 -460 204 -453Q216 -446 231 -442Q246 -438 261 -436Q306 -430 351 -427Q396 -424 439 -407Q483 -390 514 -361Q545 -332 558 -291Z"/><path id="wl1" d="M1075 -441Q1083 -422 1076 -399Q1070 -376 1053 -369Q1044 -365 1029 -362Q1014 -360 996 -358Q979 -356 962 -355Q945 -354 933 -354Q934 -324 935 -292Q936 -261 937 -231Q938 -201 938 -174Q938 -146 937 -124Q937 -109 937 -90Q937 -70 934 -52Q932 -34 927 -20Q922 -7 912 -3Q881 10 856 4Q830 -1 819 -17Q811 -30 807 -48Q803 -65 802 -84Q800 -102 800 -120Q801 -137 801 -150Q802 -192 802 -246Q803 -299 803 -353H788Q776 -353 758 -354Q739 -354 720 -356Q702 -359 686 -364Q670 -368 663 -377Q652 -390 650 -405Q647 -420 652 -434Q656 -447 666 -458Q676 -468 689 -471Q707 -476 740 -476Q773 -477 802 -476Q801 -486 801 -496Q801 -505 800 -514Q799 -526 799 -544Q799 -563 802 -582Q804 -600 810 -616Q816 -633 827 -642Q842 -654 858 -656Q873 -657 886 -651Q900 -645 910 -634Q919 -622 923 -608Q926 -596 928 -580Q930 -563 930 -545Q931 -527 931 -509Q931 -491 931 -476H941Q956 -476 976 -477Q996 -478 1016 -476Q1035 -474 1051 -466Q1067 -459 1075 -441Z"/><path id="wl2" d="M1289 -452Q1322 -468 1358 -475Q1394 -482 1430 -478Q1465 -474 1498 -459Q1532 -444 1560 -417Q1583 -394 1600 -362Q1617 -329 1625 -298Q1642 -243 1630 -187Q1618 -131 1589 -83Q1575 -61 1554 -44Q1534 -26 1511 -15Q1481 -1 1446 4Q1411 10 1378 7Q1318 4 1272 -23Q1227 -50 1200 -92Q1172 -134 1164 -188Q1155 -241 1170 -297Q1186 -357 1216 -394Q1247 -432 1289 -452ZM1319 -318Q1304 -304 1296 -283Q1288 -262 1286 -240Q1284 -217 1290 -194Q1295 -172 1307 -154Q1317 -139 1343 -129Q1369 -119 1397 -117Q1429 -115 1453 -134Q1477 -154 1490 -183Q1502 -212 1501 -246Q1500 -280 1483 -308Q1471 -328 1450 -338Q1428 -347 1404 -348Q1381 -348 1358 -340Q1335 -333 1319 -318Z"/><path id="wl3" d="M1716 -354Q1716 -366 1716 -382Q1716 -397 1717 -414Q1718 -430 1720 -446Q1723 -461 1728 -473Q1736 -491 1753 -498Q1770 -504 1790 -503Q1811 -503 1823 -496Q1835 -489 1841 -478Q1847 -466 1848 -452Q1850 -437 1850 -421Q1859 -437 1874 -447Q1890 -457 1906 -463Q1922 -469 1935 -472Q1948 -474 1950 -474Q1975 -476 1996 -475Q2016 -474 2041 -466Q2057 -460 2074 -450Q2091 -439 2104 -425Q2117 -411 2122 -394Q2126 -378 2117 -360Q2103 -335 2086 -336Q2069 -336 2049 -341Q2038 -343 2023 -350Q2008 -357 1997 -359Q1963 -364 1937 -354Q1911 -344 1892 -330Q1870 -313 1854 -291V-147Q1854 -120 1854 -91Q1853 -62 1846 -38Q1838 -15 1820 -0Q1803 14 1770 12Q1752 11 1738 -6Q1724 -22 1721 -38Q1719 -53 1718 -74Q1717 -95 1716 -118Q1716 -141 1716 -164Q1716 -188 1716 -208Z"/><path id="wl4" d="M2662 -446Q2671 -432 2670 -416Q2670 -393 2662 -376Q2660 -371 2656 -363Q2653 -355 2650 -346Q2646 -337 2642 -329Q2638 -321 2636 -317L2634 -312Q2620 -281 2607 -252Q2594 -223 2578 -190Q2562 -158 2548 -128Q2533 -97 2519 -68Q2515 -60 2512 -52Q2509 -45 2504 -37L2456 66Q2443 92 2432 117Q2420 142 2406 167Q2403 172 2400 176Q2398 181 2396 186Q2389 198 2376 210Q2362 221 2347 222Q2320 224 2300 206Q2288 199 2281 186Q2277 177 2277 163Q2278 157 2278 152Q2279 146 2280 141Q2282 136 2283 131Q2284 126 2286 123Q2289 115 2291 115L2364 -43Q2359 -54 2354 -66Q2349 -77 2345 -86Q2332 -117 2318 -152Q2303 -186 2288 -220Q2273 -255 2257 -288Q2241 -321 2225 -351Q2219 -361 2214 -372Q2209 -384 2206 -396Q2203 -407 2204 -419Q2205 -431 2213 -443Q2221 -458 2234 -464Q2247 -471 2262 -470Q2276 -470 2289 -464Q2302 -458 2310 -448Q2327 -430 2337 -408Q2347 -386 2356 -363Q2375 -323 2395 -279Q2415 -235 2435 -193L2487 -303Q2495 -319 2502 -334Q2508 -349 2515 -363Q2523 -380 2530 -398Q2538 -416 2548 -431Q2550 -435 2552 -438Q2554 -441 2556 -445Q2565 -457 2572 -464Q2577 -468 2580 -470Q2584 -473 2589 -474Q2596 -476 2602 -476Q2609 -477 2615 -476Q2625 -473 2639 -467Q2654 -461 2662 -446Z"/><path id="wl5" d="M3342 -660Q3347 -637 3344 -614Q3340 -590 3334 -571Q3322 -532 3306 -484Q3290 -436 3274 -388Q3258 -340 3243 -298Q3228 -255 3218 -227Q3208 -201 3197 -168Q3186 -135 3170 -104Q3155 -72 3134 -46Q3114 -20 3085 -8Q3056 4 3032 -2Q3008 -9 2989 -26Q2970 -44 2954 -70Q2939 -97 2927 -125Q2915 -153 2905 -180Q2895 -206 2887 -225Q2856 -293 2831 -369Q2806 -445 2780 -514Q2773 -534 2764 -562Q2755 -591 2752 -620Q2750 -648 2759 -672Q2768 -695 2797 -704Q2803 -706 2810 -708Q2816 -709 2822 -710Q2829 -710 2835 -709Q2841 -708 2848 -704Q2853 -702 2858 -700Q2863 -697 2867 -693Q2871 -688 2874 -683Q2878 -678 2882 -673Q2885 -666 2888 -660Q2890 -655 2892 -650Q2894 -643 2897 -638Q2900 -632 2902 -627L2908 -610L3052 -199L3194 -609L3201 -626Q3203 -631 3205 -636Q3207 -642 3209 -649Q3211 -654 3214 -660Q3216 -665 3220 -671Q3223 -676 3226 -682Q3230 -687 3234 -692Q3237 -696 3242 -699Q3246 -702 3250 -704Q3258 -708 3264 -709Q3271 -710 3276 -710Q3282 -709 3288 -708Q3295 -706 3301 -704Q3320 -699 3330 -687Q3339 -675 3342 -660Z"/><path id="wl6" d="M3554 -452Q3587 -468 3623 -475Q3659 -482 3694 -478Q3730 -474 3764 -459Q3797 -444 3825 -417Q3848 -394 3865 -362Q3882 -329 3890 -298Q3907 -243 3895 -187Q3883 -131 3854 -83Q3840 -61 3820 -44Q3799 -26 3776 -15Q3746 -1 3711 4Q3676 10 3643 7Q3583 4 3538 -23Q3492 -50 3464 -92Q3437 -134 3428 -188Q3420 -241 3435 -297Q3451 -357 3482 -394Q3512 -432 3554 -452ZM3584 -318Q3569 -304 3561 -283Q3553 -262 3551 -240Q3549 -217 3554 -194Q3560 -172 3572 -154Q3582 -139 3608 -129Q3634 -119 3662 -117Q3694 -115 3718 -134Q3742 -154 3754 -183Q3767 -212 3766 -246Q3765 -280 3748 -308Q3736 -328 3714 -338Q3693 -347 3670 -348Q3646 -348 3623 -340Q3600 -333 3584 -318Z"/><path id="wl7" d="M4106 -379Q4106 -351 4106 -316Q4107 -281 4107 -244Q4107 -206 4107 -170Q4107 -133 4106 -102Q4105 -87 4103 -70Q4101 -52 4095 -37Q4089 -22 4076 -12Q4064 -3 4043 -4Q4012 -6 3998 -31Q3985 -56 3983 -101Q3983 -124 3982 -154Q3982 -184 3982 -215Q3981 -246 3981 -276Q3981 -305 3981 -329Q3981 -343 3980 -363Q3980 -383 3981 -404Q3982 -425 3986 -444Q3990 -464 3999 -477Q4006 -485 4019 -490Q4032 -494 4046 -494Q4061 -494 4074 -489Q4088 -484 4094 -475Q4098 -469 4100 -458Q4102 -447 4104 -434Q4105 -420 4106 -406Q4106 -391 4106 -379ZM4068 -581Q4037 -573 4016 -588Q3996 -602 3991 -631Q3987 -652 3994 -668Q4001 -684 4015 -692Q4029 -701 4047 -700Q4065 -699 4083 -686Q4100 -674 4108 -658Q4115 -642 4112 -627Q4110 -612 4099 -600Q4088 -587 4068 -581Z"/><path id="wl8" d="M4566 -385Q4574 -371 4574 -355Q4575 -339 4567 -325Q4558 -307 4542 -300Q4525 -294 4505 -299Q4496 -301 4489 -306Q4482 -311 4474 -316Q4467 -322 4458 -327Q4448 -332 4433 -334Q4418 -336 4400 -334Q4383 -332 4369 -326Q4347 -315 4334 -292Q4321 -270 4317 -244Q4313 -219 4318 -193Q4324 -167 4340 -149Q4352 -135 4372 -126Q4391 -117 4409 -115Q4426 -113 4443 -116Q4460 -118 4476 -123Q4488 -128 4503 -136Q4518 -145 4532 -147Q4550 -147 4560 -138Q4570 -128 4574 -114Q4578 -101 4576 -86Q4573 -71 4564 -60Q4552 -45 4530 -32Q4508 -18 4488 -12Q4464 -4 4434 -3Q4405 -2 4379 -5Q4367 -7 4354 -10Q4341 -13 4329 -17Q4285 -33 4256 -62Q4226 -92 4210 -129Q4195 -166 4193 -208Q4191 -250 4203 -291Q4214 -330 4230 -357Q4247 -384 4270 -402Q4292 -419 4320 -430Q4348 -440 4382 -448Q4417 -455 4456 -448Q4495 -441 4526 -422Q4550 -409 4566 -385Z"/><path id="wl9" d="M5002 -137Q5014 -140 5026 -141Q5039 -142 5050 -138Q5060 -134 5067 -124Q5074 -115 5074 -98Q5074 -86 5068 -75Q5062 -64 5053 -55Q5044 -46 5033 -40Q5022 -33 5012 -29Q4983 -16 4946 -9Q4908 -2 4868 -4Q4814 -6 4764 -26Q4715 -45 4687 -90Q4661 -134 4656 -188Q4651 -242 4661 -290Q4672 -348 4698 -384Q4725 -421 4762 -443Q4807 -469 4863 -470Q4919 -471 4970 -448Q5004 -433 5031 -408Q5058 -382 5072 -346Q5076 -337 5078 -324Q5081 -311 5082 -296Q5083 -282 5082 -268Q5081 -254 5077 -243Q5071 -225 5062 -215Q5053 -205 5039 -200Q5025 -195 5006 -194Q4986 -192 4959 -191Q4935 -190 4914 -190Q4893 -190 4871 -190Q4849 -191 4826 -192Q4802 -192 4773 -193Q4770 -173 4778 -158Q4787 -144 4802 -134Q4817 -125 4836 -120Q4855 -115 4873 -114Q4907 -112 4938 -120Q4969 -127 5002 -137ZM4959 -331Q4940 -353 4919 -363Q4903 -370 4886 -370Q4868 -369 4852 -364Q4823 -357 4803 -334Q4801 -332 4796 -324Q4791 -317 4786 -309Q4782 -301 4780 -294Q4778 -287 4782 -287H4978Q4977 -301 4973 -310Q4969 -320 4959 -331Z"/></g>
+</defs></svg>
+<template id="introTpl"><div id="intro" class="intro" role="img" aria-label="StoryVoice. 엄마 아빠 목소리가 그림책이 돼요">
+  <div class="in-wash" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="in-night" aria-hidden="true"><span class="in-moon"></span><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>
+  <div class="in-center" aria-hidden="true">
+    <svg class="in-mark" viewBox="0 0 96 96">
+    <g class="m-book">
+      <path class="m-pl" d="M48 86C40 78 26 75 12 79V43C26 39 40 41 48 49Z"/>
+      <path class="m-pr" d="M48 86C56 78 70 75 84 79V43C70 39 56 41 48 49Z"/>
+      <path class="m-lines l" d="M20 53c8-2 16-1 22 2M20 62c8-2 16-1 22 2"/>
+      <path class="m-lines r" d="M54 55c6-3 14-4 22-2M54 64c6-3 14-4 22-2"/>
+      <path class="m-spine" d="M48 49V86"/>
+    </g>
+    <path class="m-arc a1" pathLength="1" d="M42.2 33.1A9 9 0 0 1 53.8 33.1"/>
+    <path class="m-arc a2" pathLength="1" d="M37.1 27A17 17 0 0 1 58.9 27"/>
+    <path class="m-arc a3" pathLength="1" d="M31.9 20.9A25 25 0 0 1 64.1 20.9"/>
+    <path class="m-spark" d="M82 12l2.4 6.6 6.6 2.4-6.6 2.4L82 30l-2.4-6.6L73 21l6.6-2.4z"/>
+    </svg>
+    <svg class="in-word" viewBox="0 -730 5123 970"><use href="#wl0"/><use href="#wl1"/><use href="#wl2"/><use href="#wl3"/><use href="#wl4"/><use href="#wl5"/><use href="#wl6"/><use href="#wl7"/><use href="#wl8"/><use href="#wl9"/></svg>
+    <p class="in-tag">엄마 아빠 목소리가 그림책이 돼요</p>
+  </div>
+  <p class="in-skip" aria-hidden="true">화면을 톡 누르면 건너뛰어요</p>
+</div></template>
+<script src="intro.js"></script>
+<div class="ambient" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<header class="top rise" style="--i:0">
   <div class="brand">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18c8-4 15-3 22 2v30c-7-5-14-6-22-2z" style="fill:var(--coral)"/><path d="M54 18c-8-4-15-3-22 2v30c7-5 14-6 22-2z" style="fill:var(--honey)"/></svg>
-    <span class="wordmark">StoryVoice</span>
+    <svg class="logo" viewBox="0 0 96 96" aria-hidden="true"><use href="#sv-mark"/></svg>
+    <svg class="wordmark" viewBox="0 -730 5123 970" role="img" aria-label="StoryVoice"><use href="#sv-wordmark"/></svg>
   </div>
   <div class="top-actions">
     <button id="btnTheme" class="icon-btn" aria-label="화면 밝기: 자동"><span id="themeIcon" aria-hidden="true"></span><span id="themeLabel" class="sr-label">자동</span></button>
     <button id="btnChild" class="pill child-btn">아이 모드</button>
-    <button id="btnParent" class="pill">
+    <button id="btnParent" class="icon-btn" aria-label="부모 설정" title="부모 설정">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-      부모 설정
     </button>
   </div>
 </header>
@@ -44,45 +80,21 @@
 <div id="envWarn" class="warn" role="alert" hidden></div>
 
 <main id="main">
-  <p class="child-hello">읽어 준 그림책을 골라 보세요 📚</p>
-  <!-- 소개: 무엇을 하는 앱인지, 지금 되는 것과 준비 중인 것 -->
-  <section class="hero card parent-only" aria-labelledby="heroTitle">
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="g-sky" cx="70%" cy="20%" r="90%"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></radialGradient>
-          <filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
-        </defs>
-        <rect width="320" height="180" fill="url(#g-sky)"/>
-        <circle cx="236" cy="46" r="22" style="fill:var(--moon)" filter="url(#wc)"/>
-        <g style="fill:var(--moon)" opacity=".8"><circle cx="40" cy="30" r="1.6"/><circle cx="90" cy="18" r="1.2"/><circle cx="150" cy="40" r="1.4"/><circle cx="290" cy="90" r="1.2"/><circle cx="190" cy="16" r="1"/></g>
-        <path d="M0 130 C60 110 120 120 170 132 S270 118 320 126 V180 H0z" style="fill:var(--hill1)" filter="url(#wc)"/>
-        <path d="M0 150 C80 136 160 146 220 156 S300 146 320 150 V180 H0z" style="fill:var(--hill2)" filter="url(#wc)"/>
-        <g transform="translate(96 108)">
-          <g style="fill:var(--fox)"><rect x="4" y="26" width="4" height="10" rx="2"/><rect x="22" y="26" width="4" height="10" rx="2"/></g>
-          <path d="M0 26 C-18 30 -30 18 -26 8 C-20 16 -10 18 0 16z" style="fill:var(--fox)"/>
-          <ellipse cx="14" cy="22" rx="16" ry="11" style="fill:var(--fox)"/>
-          <circle cx="30" cy="10" r="9" style="fill:var(--fox)"/>
-          <path d="M24 3 L27 -8 L32 2z M32 2 L38 -7 L38 5z" style="fill:var(--fox)"/>
-          <path d="M36 12 L44 14 L36 16z" style="fill:var(--fox)"/>
-          <circle cx="33" cy="9" r="1.3" fill="#3B2F2A"/>
-          <path d="M-24 10 C-20 16 -14 18 -10 17" stroke="#FFF8EE" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(232 112)"><rect x="0" y="10" width="34" height="26" rx="3" style="fill:var(--house)"/><path d="M-4 12 L17 -6 L38 12z" style="fill:var(--roof)"/><rect x="12" y="18" width="10" height="10" rx="2" style="fill:var(--honey)"/></g>
-      </svg>
-      <span class="badge">샘플 그림 · 미리보기</span>
-    </div>
-    <h1 id="heroTitle">오늘 밤 읽어 준 그 목소리 그대로,<br>우리 아이만의 그림책으로</h1>
-    <p class="sample-line" aria-label="샘플 문장">
-      <span class="w">작은</span> <span class="w">여우가</span> <span class="w">달빛</span> <span class="w">아래</span> <span class="w">숲길을</span> <span class="w">걸었어요.</span>
-    </p>
-    <ol class="journey">
-      <li class="now"><b>1</b><span>책을 소리 내어 읽어 주세요</span><em>지금 가능</em></li>
-      <li class="now"><b>2</b><span>목소리를 글로 받아써요</span><em>지금 가능</em></li>
-      <li class="now"><b>3</b><span>8장 그림책으로 만들어요</span><em>지금 가능</em></li>
-    </ol>
-    <p class="fine">그림은 무료 AI(FLUX.2 klein)로 그려요. 위 그림은 샘플이에요. 아이에게는 ‘아이 모드’로 완성된 책만 보여 줄 수 있어요.</p>
-    <a href="#recCard" class="cta">읽어 주러 가기</a>
+  <section class="greet rise" style="--i:1" aria-labelledby="greetTitle">
+    <span class="greet-ic" id="greetIc" aria-hidden="true"></span>
+    <h1 id="greetTitle"></h1>
+    <p id="greetSub" class="greet-sub"></p>
+  </section>
+  <button id="newStory" class="start parent-only rise" style="--i:2" type="button">
+    <span class="start-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+    <span class="start-tx"><b>새 동화 읽어 주기</b><small>마이크로 1~3분이면 그림책이 시작돼요</small></span>
+    <svg class="start-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <!-- 내 책장 -->
+  <section class="card shelf rise" style="--i:3" id="libCard" aria-labelledby="libTitle">
+    <h2 id="libTitle"><span class="step shelf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 6h4v14h-4zM15.5 5.5l3.8-1 3.5 14.5-3.8 1z"/></svg></span> 내 책장</h2>
+    <p id="libEmpty" class="shelf-empty">아직 우리 가족 그림책이 없어요.<br>첫 동화를 읽어 주면 이곳 책장이 채워져요.</p>
+    <ul id="bookList" class="book-list"></ul>
   </section>
 
   <!-- 1. 녹음 -->
@@ -174,15 +186,9 @@
       <div class="row wrap"><button id="btnStop" class="ghost" hidden>멈추기</button><button id="btnRetryAll" class="ghost" hidden>실패한 장면 모두 다시 그리기</button><span class="spacer"></span><button id="btnSaveBook" class="primary" disabled>그림책 저장하고 보기</button></div>
     </div>
   </section>
-
-  <!-- 내 그림책 -->
-  <section class="card" id="libCard" aria-labelledby="libTitle">
-    <h2 id="libTitle"><span class="step">📚</span> 내 그림책</h2>
-    <p id="libEmpty" class="muted small">아직 만든 그림책이 없어요.</p>
-    <ul id="bookList" class="book-list"></ul>
-  </section>
-  <p class="muted small foot parent-only">녹음과 키는 이 기기에만 저장돼요. 무료 ‘기기 안에서’ 방식은 목소리가 기기 밖으로 나가지 않아요. 실시간 받아쓰기는 브라우저 회사 서버(Chrome은 Google)로 음성이 갈 수 있어요.</p>
+  <p class="muted small foot parent-only">그림은 무료 AI(FLUX.2 klein)로 그려요. 녹음과 키는 이 기기에만 저장돼요. 무료 ‘기기 안에서’ 방식은 목소리가 기기 밖으로 나가지 않아요. 실시간 받아쓰기는 브라우저 회사 서버(Chrome은 Google)로 음성이 갈 수 있어요.</p>
 </main>
+
 
 
 <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
@@ -226,6 +232,42 @@
   </div>
 </div>
 
+<div id="onb" class="onb" hidden role="dialog" aria-modal="true" aria-label="처음 안내">
+  <div class="onb-top"><span class="onb-step" id="onbStep" aria-live="polite">1 / 3</span><button id="onbSkip" class="onb-skip" type="button">건너뛰기</button></div>
+  <div id="onbTrack" class="onb-track">
+    <section class="onb-card" aria-label="1번째 안내">
+      <div class="onb-art art-mic" aria-hidden="true">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="mic-btn"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+        <span class="chip c1">“옛날 옛날에…”</span><span class="chip c2">“잘 자, 우리 아가”</span>
+      </div>
+      <h2>소리 내어 읽어 주세요</h2>
+      <p>평소 아이에게 읽어 주듯이, 마이크 버튼 하나로 녹음해요. 한 쪽이면 충분해요.</p>
+    </section>
+    <section class="onb-card" aria-label="2번째 안내">
+      <div class="onb-art art-book" aria-hidden="true">
+        <img class="pn p1" data-sample="2" alt=""><img class="pn p2" data-sample="4" alt=""><img class="pn p3" data-sample="6" alt="">
+        <span class="film"><img data-sample="7" alt=""><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="tag">그림 8장</span>
+      </div>
+      <h2>그림책이 되고, 영상으로 남아요</h2>
+      <p>받아쓴 글을 8장면으로 나눠, 같은 주인공이 나오는 그림 8장을 그려요. 목소리가 담긴 짧은 영상도 만들 수 있어요.</p>
+    </section>
+    <section class="onb-card" aria-label="3번째 안내">
+      <div class="onb-art art-who" aria-hidden="true"><span class="who-moon"></span><span class="who-star s1"></span><span class="who-star s2"></span></div>
+      <h2>지금 누가 쓰나요?</h2>
+      <div class="onb-who" role="radiogroup" aria-label="사용 모드">
+        <label class="who"><input type="radio" name="who" value="parent" checked><span class="who-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><b>부모님이 만들어요</b><small>읽어 주고, 그림책을 만들어요</small></span></label>
+        <label class="who"><input type="radio" name="who" value="child"><span class="who-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9-4.3-4.1 5.9-.8z"/></svg><b>아이와 함께 볼래요</b><small>완성한 책만 보여 줘요 (부모 PIN으로 돌아와요)</small></span></label>
+      </div>
+    </section>
+  </div>
+  <div class="onb-foot">
+    <div class="onb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <button id="onbNext" class="primary wide" type="button">다음</button>
+  </div>
+</div>
+
 <dialog id="dlgPin" aria-labelledby="pinTitle">
   <div class="dlg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
   <h3 id="pinTitle">부모 확인</h3>
@@ -261,6 +303,7 @@
   </details>
   <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>키는 이 기기 안에 암호화해 저장하고, 쓸 때 기기에서 해당 회사로 바로 보내요. StoryVoice 서버로는 가지 않아요.</p>
   <p id="keyMsg" class="muted small" role="status"></p>
+  <div class="replay-row"><button id="replayOnb" class="ghost tiny-btn" type="button">처음 안내 다시 보기</button><button id="replayIntro" class="ghost tiny-btn" type="button">인트로 다시 보기</button></div>
   <div class="row wrap">
     <button id="keyDelete" class="ghost danger">키 모두 지우기</button>
     <span class="spacer"></span>

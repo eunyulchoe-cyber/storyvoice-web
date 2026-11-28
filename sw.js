@@ -1,6 +1,6 @@
 // 오프라인에서도 앱 화면과 저장한 그림책을 열 수 있게: 같은 출처 파일은 '네트워크 먼저, 안 되면 저장본'
-const CACHE = "sv-shell-v4";
-const SHELL = ["./", "./index.html", "./style.css", "./app.js", "./keystore.js", "./story.js", "./imagegen.js", "./books.js", "./book.js", "./movie.js", "./mp4-muxer.mjs", "./worker.js"];
+const CACHE = "sv-shell-v5";
+const SHELL = ["./", "./index.html", "./style.css", "./app.js", "./keystore.js", "./story.js", "./imagegen.js", "./books.js", "./book.js", "./movie.js", "./mp4-muxer.mjs", "./worker.js", "./intro.css", "./intro.js", "./welcome.js", "./sample.js", "./sample/sample.json", "./sample/narration.mp3.b64", "./sample/1.webp.b64", "./sample/2.webp.b64", "./sample/3.webp.b64", "./sample/4.webp.b64", "./sample/5.webp.b64", "./sample/6.webp.b64", "./sample/7.webp.b64", "./sample/8.webp.b64"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {

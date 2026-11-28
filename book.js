@@ -3,6 +3,7 @@ import { makeMovie, shareMovie, movieSupport } from "./movie.js";
 import { splitWithGroq, splitRule, computeTiming, characterPrompt, panelPrompt, SCENES } from "./story.js";
 import { generateWithRetry, shrink, QuotaError } from "./imagegen.js";
 import { saveBook, listBooks, getBook, deleteBook, toWav, persist } from "./books.js";
+import { SAMPLE_ID, SAMPLE_TITLE, loadSample, hydrateSampleImages } from "./sample.js";
 
 const $ = (id) => document.getElementById(id);
 let ctx = null; // { askPin, getTake, getResult, loadKey }
@@ -196,8 +197,9 @@ async function saveCurrent() {
 export async function renderLibrary() {
   let books = [];
   try { books = await listBooks(); } catch {}
+  const child = document.body.classList.contains("child");
   const ul = $("bookList"); ul.innerHTML = "";
-  $("libEmpty").hidden = books.length > 0;
+  $("libEmpty").hidden = books.length > 0 || child;
   for (const b of books) {
     const li = document.createElement("li"); li.className = "book";
     const cover = b.scenes[0] && b.scenes[0].image;
@@ -210,12 +212,28 @@ export async function renderLibrary() {
       <button class="ghost tiny del parent-only" data-id="${b.id}" aria-label="${esc(b.title)} 지우기">지우기</button>`;
     ul.append(li);
   }
+  // 샘플 그림책(읽기 전용): 내 책이 없으면 크게, 있으면 책장 끝에 작게
+  const empty = books.length === 0;
+  const sm = document.createElement("li"); sm.className = "book sample" + (empty ? " featured" : "");
+  sm.innerHTML = `<span class="ribbon">샘플</span><button class="book-open" data-id="${SAMPLE_ID}" aria-label="샘플 그림책 ${esc(SAMPLE_TITLE)} 보기">
+      <img alt="" data-sample="1">
+      <span class="book-title">${esc(SAMPLE_TITLE)}</span>
+      <span class="muted tiny-t">샘플 · 8장면 · 49초 · 합성 음성</span>
+      ${empty ? `<span class="play-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>목소리와 함께 보기</span>` : ""}
+    </button>`;
+  ul.append(sm);
+  if (empty && !child) {
+    const sl = document.createElement("li"); sl.className = "book slot";
+    sl.innerHTML = `<button class="slot-new" id="slotNew" type="button"><span class="plus" aria-hidden="true">+</span>첫 번째 책 만들러 가기</button>`;
+    ul.append(sl);
+  }
+  hydrateSampleImages(ul);
 }
 
 // ---------- 보기(뷰어) ----------
 const V = { book: null, i: 0, auto: false, audio: null, raf: 0, stopAt: 0, playing: false, scrollT: 0 };
 export async function openViewer(id) {
-  const b = await getBook(id);
+  const b = id === SAMPLE_ID ? await loadSample().catch(() => null) : await getBook(id);
   if (!b) return;
   V.book = b; V.i = 0; V.auto = false;
   V.audio = $("vAudio"); V.audio.src = url(b.audio);
@@ -229,7 +247,7 @@ export async function openViewer(id) {
     tr.append(sec);
   });
   $("vTiming").textContent = b.timingMode === "timestamps" ? "" : "소리 구간은 글자 수 비율로 나눈 대략치예요.";
-  $("vMovie").hidden = document.body.classList.contains("child") && !b.movie;
+  $("vMovie").hidden = b.sample || (document.body.classList.contains("child") && !b.movie);
   $("viewer").hidden = false; document.body.classList.add("noscroll");
   tr.scrollLeft = 0; setPage(0, false); updateAutoBtn();
 }
@@ -323,6 +341,8 @@ export function applyChild(on) {
   document.body.classList.toggle("child", on);
   localStorage.setItem("sv-child", on ? "1" : "0");
   $("btnChild").textContent = on ? "부모 모드로" : "아이 모드";
+  document.dispatchEvent(new CustomEvent("sv-mode", { detail: { child: on } }));
+  if (typeof renderLibrary === "function") renderLibrary();
   $("btnChild").setAttribute("aria-label", on ? "부모 모드로 돌아가기(PIN 필요)" : "아이 모드 켜기");
 }
 
@@ -342,6 +362,7 @@ export function initBook(c) {
   };
   $("bookList").onclick = async (e) => {
     const o = e.target.closest(".book-open"); if (o) return openViewer(o.dataset.id);
+    if (e.target.closest("#slotNew")) return document.dispatchEvent(new CustomEvent("sv-start-story"));
     const mvb = e.target.closest(".mv"); if (mvb) { await openViewer(mvb.dataset.id); return openMovie(); }
     const d = e.target.closest(".del");
     if (d && !document.body.classList.contains("child") && confirm("이 그림책을 지울까요? 되돌릴 수 없어요.")) { await deleteBook(d.dataset.id); renderLibrary(); }

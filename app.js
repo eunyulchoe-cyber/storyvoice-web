@@ -488,5 +488,6 @@ $("keyClose").onclick = () => $("dlgParent").close();
 if (!isApp && "serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
 initBook({ askPin, getTake: () => state.blob, getResult: () => state.result, loadKey });
+import("./welcome.js");   // 인사말·처음 안내(인트로 뒤)
 
 window.__sv = { state, setTake }; // 자동 점검용
