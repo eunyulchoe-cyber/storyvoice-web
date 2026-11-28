@@ -1,0 +1,85 @@
+/* StoryVoice 인트로 — 첫 화면이 그려지기 전에 필요한 스타일(외부 글꼴에 기대지 않음) */
+@font-face { font-family: "SV Tagline"; font-display: block; src: url(data:font/woff2;base64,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) format("woff2"); }
+.intro {
+  --ib: #FFF8EE; --ibe: #FBE9CF; --i-l: #E8785A; --i-r: #F2B544; --i-ink: #B84F37; --i-word: #3B2F2A; --i-tag: #7A6458;
+  --i-b1: rgba(242,181,68,.55); --i-b2: rgba(232,120,90,.38); --i-b3: rgba(141,181,150,.50);
+  --k: 1; /* 1 = 첫 실행(길게), .5 = 이후 실행(짧게) */
+  position: fixed; inset: 0; z-index: 1000; overflow: hidden; display: grid; place-items: center;
+  background: var(--sb, var(--ib)); touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;
+  transition: opacity calc(.42s * var(--k)) ease; 
+}
+[data-theme="night"] .intro {
+  --ib: #1E2240; --ibe: #14172F; --i-l: #F08A6C; --i-r: #F6E7B0; --i-ink: #F6E7B0; --i-word: #F6E7B0; --i-tag: #C9C3E8;
+  --i-b1: rgba(98,108,196,.55); --i-b2: rgba(240,138,108,.22); --i-b3: rgba(246,231,176,.14);
+}
+.intro.short { --k: .5; }
+.intro.out { opacity: 0; pointer-events: none; }
+.intro::before { /* 종이 느낌: 배경색으로 서서히 바뀜(안드로이드 시작 화면 색 → 앱 색) */
+  content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 38%, var(--ib) 35%, var(--ibe) 100%);
+  animation: in-bgfade calc(.7s * var(--k)) ease both;
+}
+@keyframes in-bgfade { from { opacity: 0; } }
+
+.in-wash { position: absolute; inset: 0; }
+.in-wash i { position: absolute; border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; will-change: transform, opacity; }
+.in-wash .b1 { width: 92vmin; height: 86vmin; left: 50%; top: 40%; margin: -43vmin 0 0 -30vmin; background: radial-gradient(closest-side, var(--i-b1), transparent 74%); animation: in-bloom calc(1.5s * var(--k)) cubic-bezier(.2,.7,.2,1) both; }
+.in-wash .b2 { width: 80vmin; height: 74vmin; left: 50%; top: 48%; margin: -30vmin 0 0 -48vmin; background: radial-gradient(closest-side, var(--i-b2), transparent 74%); animation: in-bloom calc(1.7s * var(--k)) cubic-bezier(.2,.7,.2,1) calc(.2s * var(--k)) both; }
+.in-wash .b3 { width: 70vmin; height: 70vmin; left: 50%; top: 56%; margin: -26vmin 0 0 -4vmin; background: radial-gradient(closest-side, var(--i-b3), transparent 74%); animation: in-bloom calc(1.8s * var(--k)) cubic-bezier(.2,.7,.2,1) calc(.35s * var(--k)) both; }
+@keyframes in-bloom { from { transform: scale(.15) rotate(-12deg); opacity: 0; } 55% { opacity: 1; } }
+
+.in-night { position: absolute; inset: 0; opacity: 0; }
+[data-theme="night"] .in-night { opacity: 1; }
+.in-moon { position: absolute; right: 14%; top: 14%; width: 17vmin; height: 17vmin; border-radius: 50%; background: #F6E7B0; box-shadow: 0 0 6vmin 2vmin rgba(246,231,176,.35); animation: in-moon calc(1.2s * var(--k)) ease calc(.1s * var(--k)) both; }
+@keyframes in-moon { from { transform: translateY(8vmin) scale(.7); opacity: 0; } }
+.in-night s { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #F6E7B0; text-decoration: none; animation: in-twinkle 2.4s ease-in-out infinite; }
+.in-night s:nth-child(3) { left: 12%; top: 22%; animation-delay: .2s; } .in-night s:nth-child(4) { left: 26%; top: 12%; animation-delay: 1s; width: 2px; height: 2px; }
+.in-night s:nth-child(5) { left: 70%; top: 30%; animation-delay: .6s; } .in-night s:nth-child(6) { left: 84%; top: 52%; animation-delay: 1.4s; width: 2px; height: 2px; }
+.in-night s:nth-child(7) { left: 18%; top: 66%; animation-delay: .9s; } .in-night s:nth-child(8) { left: 60%; top: 78%; animation-delay: 1.8s; width: 2px; height: 2px; }
+.in-night s:nth-child(9) { left: 40%; top: 18%; animation-delay: 1.2s; }
+@keyframes in-twinkle { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.3); } }
+
+.in-center { position: relative; display: grid; justify-items: center; gap: 0; margin-top: -6vh; }
+.in-mark { width: min(44vw, 188px); height: auto; overflow: visible; filter: drop-shadow(0 10px 18px rgba(184,79,55,.18)); }
+[data-theme="night"] .in-mark { filter: drop-shadow(0 10px 22px rgba(0,0,0,.35)); }
+.in-mark .m-pl { fill: var(--i-l); } .in-mark .m-pr { fill: var(--i-r); }
+.in-mark .m-lines { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; }
+[data-theme="night"] .in-mark .m-lines { stroke: #1E2240; stroke-opacity: .28; }
+.in-mark .m-spine { fill: none; stroke: var(--i-ink); stroke-width: 2.2; stroke-linecap: round; }
+.in-mark .m-arc { fill: none; stroke: var(--i-ink); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.in-mark .m-spark { fill: var(--i-r); transform-box: fill-box; transform-origin: center; }
+.in-mark .m-pl, .in-mark .m-pr, .in-mark .m-lines { transform-box: fill-box; }
+.in-mark .m-pl, .in-mark .m-lines.l { transform-origin: 100% 50%; } .in-mark .m-pr, .in-mark .m-lines.r { transform-origin: 0% 50%; }
+.in-mark .m-book { transform-box: fill-box; transform-origin: 50% 100%; animation: in-book calc(1s * var(--k)) cubic-bezier(.2,.8,.2,1) calc(.1s * var(--k)) both; }
+.in-mark .m-pl { animation: in-open calc(.8s * var(--k)) cubic-bezier(.3,1.35,.5,1) calc(.2s * var(--k)) both; }
+.in-mark .m-pr { animation: in-open calc(.8s * var(--k)) cubic-bezier(.3,1.35,.5,1) calc(.3s * var(--k)) both; }
+.in-mark .m-lines { animation: in-fade calc(.5s * var(--k)) ease calc(.75s * var(--k)) both; }
+.in-mark .m-arc.a1 { animation: in-draw calc(.5s * var(--k)) ease-out calc(.85s * var(--k)) both; }
+.in-mark .m-arc.a2 { animation: in-draw calc(.5s * var(--k)) ease-out calc(1.0s * var(--k)) both; stroke-opacity: .65; }
+.in-mark .m-arc.a3 { animation: in-draw calc(.5s * var(--k)) ease-out calc(1.15s * var(--k)) both; stroke-opacity: .38; }
+.in-mark .m-spark { animation: in-spark calc(.9s * var(--k)) cubic-bezier(.3,1.5,.5,1) calc(1.3s * var(--k)) both, in-twinkle 2.4s ease-in-out calc(2.2s * var(--k)) infinite; }
+@keyframes in-book { from { transform: translateY(14px) scale(.9); opacity: 0; } }
+@keyframes in-open { from { transform: scaleX(0); } }
+@keyframes in-fade { from { opacity: 0; } }
+@keyframes in-draw { from { stroke-dashoffset: 1; opacity: 0; } 30% { opacity: 1; } }
+@keyframes in-spark { from { transform: scale(0) rotate(-60deg); opacity: 0; } }
+
+.in-word { width: min(58vw, 250px); height: auto; margin-top: 2.2vh; overflow: visible; }
+.in-word use { fill: var(--i-word); animation: in-rise calc(.7s * var(--k)) cubic-bezier(.2,.8,.2,1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.in-word use:nth-child(1) { animation-delay: calc(1.05s * var(--k)); } .in-word use:nth-child(2) { animation-delay: calc(1.1s * var(--k)); }
+.in-word use:nth-child(3) { animation-delay: calc(1.15s * var(--k)); } .in-word use:nth-child(4) { animation-delay: calc(1.2s * var(--k)); }
+.in-word use:nth-child(5) { animation-delay: calc(1.25s * var(--k)); } .in-word use:nth-child(6) { animation-delay: calc(1.3s * var(--k)); }
+.in-word use:nth-child(7) { animation-delay: calc(1.35s * var(--k)); } .in-word use:nth-child(8) { animation-delay: calc(1.4s * var(--k)); }
+.in-word use:nth-child(9) { animation-delay: calc(1.45s * var(--k)); } .in-word use:nth-child(10) { animation-delay: calc(1.5s * var(--k)); }
+@keyframes in-rise { from { transform: translateY(.18em) scale(.9); opacity: 0; } }
+.in-tag { margin: 12px 0 0; font-family: "SV Tagline", "Gowun Dodum", "Apple SD Gothic Neo", "Noto Sans KR", serif; font-size: clamp(16px, 4.6vw, 19px); color: var(--i-tag); letter-spacing: .2px; text-align: center; word-break: keep-all; animation: in-rise calc(.8s * var(--k)) ease calc(1.75s * var(--k)) both; }
+.intro.short .in-tag { display: none; }
+.in-skip { position: absolute; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font: 600 13px/1 "Pretendard Variable", Pretendard, -apple-system, "Noto Sans KR", sans-serif; color: var(--i-tag); opacity: 0; animation: in-skip 2.6s ease 1.3s both; }
+.intro.short .in-skip { display: none; }
+@keyframes in-skip { 0% { opacity: 0; } 25%, 75% { opacity: .75; } 100% { opacity: 0; } }
+
+/* 움직임 줄이기: 장면은 완성된 모습으로 잠깐만 보여 주고 바로 넘어감 */
+@media (prefers-reduced-motion: reduce) {
+  .intro, .intro * { animation: none !important; transition: none !important; }
+  .in-wash i { opacity: 1; }
+  .in-skip { display: none; }
+}
