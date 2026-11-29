@@ -381,3 +381,59 @@ dialog[open]::backdrop { animation: fade .25s ease; }
 .slot-new { grid-auto-flow: column; justify-content: center; align-items: center; min-height: 66px; padding: 10px 14px; gap: 12px; }
 .slot-new br { display: none; }
 .slot-new .plus { width: 38px; height: 38px; font-size: 24px; }
+
+/* ---------- 부모 전용 보상형 광고(앱에서만 보임) ---------- */
+
+.ad-note { font-size: 13.5px; color: var(--muted); background: var(--paper); border-radius: 12px; padding: 9px 12px; margin: 10px 0 8px; line-height: 1.45; }
+.ad-badge { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #FFE9B8; color: #7A4A00; margin: 0 0 8px; }
+[data-theme="night"] .ad-badge { background: #4A3F78; color: #F6E7B0; }
+body.child #dlgAd, body.child #planBar, body.child #dlgPlans, body.child #dlgCap, body.child .vpdf { display: none !important; }
+
+/* ---------- 요금제 (부모 전용) ---------- */
+.plan-bar { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; }
+.plan-bar[hidden] { display: none; }
+.plan-line { flex: 1; margin: 0; padding: 9px 14px; border-radius: 999px; background: var(--paper); border: 1px dashed var(--line); font-size: 14px; color: var(--muted); line-height: 1.35; }
+.plan-line b { color: var(--ink); font-size: 16px; }
+.plan-line.zero { border-style: solid; border-color: var(--wave); }
+.plan-bar[data-tier="adfree"] .plan-line, .plan-bar[data-tier="pro"] .plan-line { border-style: solid; }
+.plan-bar .tiny-btn { margin-top: 0; min-height: 40px; padding: 0 14px; white-space: nowrap; }
+.linkish { display: block; margin: 10px auto 0; background: none; border: 0; padding: 8px 6px; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; min-height: 40px; }
+.plans-link { width: 100%; margin: 4px 0 8px; }
+.pl-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #FFE9B8; color: #7A4A00; }
+[data-theme="night"] .pl-badge { background: #4A3F78; color: #F6E7B0; }
+dialog.plans { width: min(94vw, 460px); max-height: 92vh; overflow-y: auto; padding: 18px 16px 16px; overscroll-behavior: contain; }
+.plans-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.plans-head h3 { margin: 0; font-size: 24px; }
+.plans-head .icon-btn svg { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.plans-now { display: grid; gap: 3px; background: var(--paper); border-radius: 16px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+.plans-now b { color: var(--ink); font-size: 16px; }
+.pl-test { color: #7A4A00; font-weight: 700; }
+[data-theme="night"] .pl-test { color: #F6E7B0; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 12px 0; border-radius: 999px; background: var(--paper); }
+.seg button { min-height: 42px; border-radius: 999px; font-weight: 700; color: var(--muted); background: transparent; border: 0; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(80, 50, 30, .15); }
+.plan-cards { display: grid; gap: 12px; }
+.plan-card { border: 1px solid var(--line); border-radius: 20px; padding: 14px 14px 12px; background: var(--surface); display: grid; gap: 6px; }
+.plan-card.cur { border: 2px solid var(--wave); }
+.plan-card.pro { background: linear-gradient(180deg, var(--surface), var(--paper)); }
+.plan-card header { display: flex; align-items: center; justify-content: space-between; }
+.plan-card h4 { margin: 0; font-size: 20px; }
+.pl-tag { margin: 0; font-size: 14px; color: var(--muted); }
+.pl-price { margin: 2px 0 2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 4px; }
+.pl-won { font-size: 26px; font-weight: 800; color: var(--ink); }
+.pl-per { font-size: 14px; color: var(--muted); }
+.pl-save { flex-basis: 100%; font-size: 13px; color: var(--mark-ink); font-weight: 700; }
+.plan-card ul { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.4; }
+.plan-card li { padding-left: 22px; position: relative; }
+.plan-card li::before { content: ""; position: absolute; left: 3px; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--wave); }
+.plan-card li.soon { color: var(--muted); }
+.plan-card li.soon::before { background: var(--wave-rest); }
+.pl-soon { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px dashed var(--muted); }
+.plan-card button { width: 100%; }
+.plans-msg { min-height: 20px; margin: 10px 2px 0; font-size: 14px; color: var(--ink); }
+.test-pay { display: flex; align-items: center; gap: 10px; margin: 8px 0 4px; padding: 10px 12px; border-radius: 14px; border: 1px dashed #D9A441; background: rgba(255, 233, 184, .35); font-weight: 700; font-size: 14.5px; }
+.test-pay input { width: 22px; height: 22px; accent-color: var(--wave); }
+.plans-foot { margin: 8px 2px 0; line-height: 1.5; }
+.vpdf { text-align: center; padding: 2px 0 6px; }
+.vpdf .tiny-btn { margin-top: 2px; }
+.vpdf .tiny-t { margin: 2px 0 0; }

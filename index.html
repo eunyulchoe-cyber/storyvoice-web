@@ -159,6 +159,7 @@
   <section class="card parent-only" id="bookCard" aria-labelledby="bookTitle">
     <h2 id="bookTitle"><span class="step">3</span> 그림책 만들기</h2>
     <ol class="mini-steps"><li>장면 나누기</li><li>주인공 정하기</li><li>8장 그리기</li></ol>
+    <div id="planBar" class="plan-bar" hidden><p id="adStatus" class="plan-line" role="status"></p><button id="planOpen" class="ghost tiny-btn">요금제</button></div>
     <button id="btnSplit" class="primary wide">받아쓴 글로 장면 나누기</button>
     <p id="splitNote" class="muted small pre" role="status"></p>
     <p id="bookErr" class="err" role="alert" hidden></p>
@@ -207,6 +208,7 @@
       <button id="vPlay" class="play-btn" aria-label="이 쪽 듣기"><svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
       <button id="vNext" class="icon-btn big" aria-label="다음 쪽"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
+    <div class="vpdf parent-only"><button id="vPdf" class="ghost tiny-btn">PDF로 저장 <small class="pl-badge">Pro</small></button><p id="vPdfNote" class="muted tiny-t" role="status"></p></div>
   </div>
   <audio id="vAudio" preload="auto"></audio>
 </div>
@@ -277,8 +279,40 @@
   <div class="row"><button id="pinCancel" class="ghost">취소</button><button id="pinOk" class="primary">확인</button></div>
 </dialog>
 
+<dialog id="dlgAd" aria-labelledby="adTitle">
+  <div class="dlg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M10 9.4v5.2l4.4-2.6z"/></svg></div>
+  <h3 id="adTitle">오늘 무료 그림책을 다 만들었어요</h3>
+  <p class="muted small" id="adBody"></p>
+  <p class="ad-note">부모님 화면에서만 보이는 광고예요. 아이 화면에는 광고가 나오지 않아요.</p>
+  <p id="adTest" class="ad-badge" hidden>테스트 광고 · 실제 광고가 아니에요</p>
+  <p id="adErr" class="err" role="alert" hidden></p>
+  <div class="row"><button id="adLater" class="ghost">나중에</button><button id="adWatch" class="primary">광고 보고 한 권 더</button></div>
+  <button id="adPlans" class="linkish">광고 없이 쓰려면 · 요금제 보기</button>
+</dialog>
+
+<dialog id="dlgCap" aria-labelledby="capTitle">
+  <div class="dlg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v9"/><path d="M8.5 9.5L12 13l3.5-3.5"/><rect x="5" y="16" width="14" height="4" rx="2"/></svg></div>
+  <h3 id="capTitle"></h3>
+  <p class="muted small" id="capBody"></p>
+  <p class="ad-note">내 Hugging Face 키를 연결하면 한도를 넘어도 이어서 만들 수 있어요. 이 요금제에서는 광고가 나오지 않아요.</p>
+  <div class="row"><button id="capClose" class="ghost">닫기</button><button id="capKeys" class="primary">내 키 연결하기</button></div>
+  <button id="capPlans" class="linkish">요금제 보기</button>
+</dialog>
+
+<dialog id="dlgPlans" class="plans" aria-labelledby="plansTitle">
+  <div class="plans-head"><h3 id="plansTitle">요금제</h3><button id="plansClose" class="icon-btn" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="plansNow" class="plans-now" role="status"></div>
+  <div id="plansPer" class="seg" role="group" aria-label="결제 주기"><button data-per="month" aria-pressed="true">월간</button><button data-per="year" aria-pressed="false">연간</button></div>
+  <div id="planCards" class="plan-cards"></div>
+  <p id="plansMsg" class="plans-msg" role="status"></p>
+  <p id="plansNote" class="ad-note" hidden></p>
+  <label id="testPayRow" class="test-pay" hidden><input id="testPaySw" type="checkbox"><span id="testPayLabel">테스트 결제</span></label>
+  <p class="muted small plans-foot">가격은 부가세 포함이에요. 구독은 언제든 해지할 수 있어요(진짜 결제가 열리면 Google Play 구독 관리에서). 아이 화면에는 광고도, 이 화면도 나오지 않아요.</p>
+</dialog>
+
 <dialog id="dlgParent" aria-labelledby="parentTitle">
   <h3 id="parentTitle">부모 설정</h3>
+  <button id="parentPlans" class="ghost tiny-btn plans-link">요금제 · 내 플랜 보기</button>
   <p class="muted small">무료 키 두 개(Groq, Hugging Face)만 넣으면 받아쓰기부터 그림까지 무료로 쓸 수 있어요.</p>
   <div class="keybox">
     <div class="keyhead"><label for="keyGroq">Groq 키 <small class="free">무료</small></label><span id="stGroq" class="kstate">없음</span></div>
