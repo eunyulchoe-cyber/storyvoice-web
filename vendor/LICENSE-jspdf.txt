@@ -1,0 +1,4 @@
+jsPDF 4.2.1 — MIT License
+Copyright (c) 2010-2025 James Hall, https://github.com/MrRio/jsPDF
+Copyright (c) 2015-2025 yWorks GmbH, https://www.yworks.com/
+Full text: https://github.com/parallax/jsPDF/blob/master/LICENSE  (npm: jspdf@4.2.1, 파일: dist/jspdf.umd.min.js, 수정 없음)
