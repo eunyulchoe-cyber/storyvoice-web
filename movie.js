@@ -18,7 +18,7 @@ export function movieSupport() {
 const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
 
 // ---------- 그리기 ----------
-async function prepare(book, opt) {
+export async function prepare(book, opt) {
   const imgs = await Promise.all(book.scenes.map((s) => (s.image ? createImageBitmap(s.image) : null)));
   // 장면별 흐린 배경을 미리 한 장씩 만들어 둠(매 프레임 blur는 무거움)
   const bgs = imgs.map((im) => {
@@ -99,6 +99,11 @@ export function drawFrame(g, P, t, opt, book) {
   let cur = P.sc.findIndex((s) => t >= s.start && t < s.end); if (cur < 0) cur = t <= 0 ? 0 : P.sc.length - 1;
   g.font = `26px ${P.font}`; g.fillStyle = opt.night ? "#B9B4DA" : "#7A6458";
   g.fillText(`${cur + 1} / ${P.sc.length}`, W / 2, H - 70);
+  // 무료 요금제 워터마크: 오른쪽 아래 구석의 작은 글씨
+  if (opt.watermark) {
+    g.save(); g.textAlign = "right"; g.textBaseline = "alphabetic"; g.font = `26px ${P.titleFont}`;
+    g.fillStyle = opt.night ? "rgba(237,233,247,.62)" : "rgba(59,47,42,.5)"; g.fillText(opt.watermarkText || "StoryVoice", W - 34, H - 34); g.restore();
+  }
   // 처음·끝 살짝 어둡게 열고 닫기
   const fade = Math.min(1, t / 0.5, (P.total - t) / 0.6);
   if (fade < 1) { g.fillStyle = `rgba(0,0,0,${(1 - Math.max(0, fade)) * 0.9})`; g.fillRect(0, 0, W, H); }
@@ -214,7 +219,7 @@ async function recordRealtime(book, opt, onProgress, signal) {
   return { blob: new Blob(chunks, { type }), mime: type, ext: type.includes("mp4") ? "mp4" : "webm", engine: `MediaRecorder ${rec.mimeType || mime}` };
 }
 
-/** 그림책 → 영상. opt: {subtitles, night, force:'recorder'} */
+/** 그림책 → 영상. opt: {subtitles, night, watermark, force:'recorder'} */
 export async function makeMovie(book, opt = {}, onProgress, signal) {
   const sup = movieSupport();
   if (sup.webcodecs && opt.force !== "recorder") {

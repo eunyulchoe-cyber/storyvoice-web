@@ -3,6 +3,9 @@ import { makeMovie, shareMovie, movieSupport } from "./movie.js";
 import { splitWithGroq, splitRule, computeTiming, characterPrompt, panelPrompt, SCENES } from "./story.js";
 import { generateWithRetry, shrink, QuotaError } from "./imagegen.js";
 import { saveBook, listBooks, getBook, deleteBook, toWav, persist } from "./books.js";
+import { initPlans, beginNewBook, refundNewBook, beginReroll, refundReroll } from "./plans.js";
+import { showWatermark, hasFeature } from "./entitlement.js";
+import { makeBookPdf } from "./pdf.js";
 import { SAMPLE_ID, SAMPLE_TITLE, loadSample, hydrateSampleImages } from "./sample.js";
 
 const $ = (id) => document.getElementById(id);
@@ -30,7 +33,7 @@ async function doSplit() {
       catch (e) { d = splitRule(text); d.warn = e.message + " → 대신 문장 기준으로 나눴어요."; }
     } else d = splitRule(text);
     if (!d.scenes.length) throw new Error("나눌 문장이 없어요.");
-    mk.draft = d;
+    mk.draft = d; mk.credited = false; mk.charBlob = null;
     renderScenes();
     const n = d.scenes.length;
     $("splitNote").textContent = (d.engine === "groq" ? "Groq가 장면과 그림 설명을 만들었어요." : d.warn ? "" : "문장 기준으로 나눴어요(무료·기기 안). 부모 설정에 Groq 키를 넣으면 그림 설명까지 자동으로 써 줘요.")
@@ -80,6 +83,11 @@ async function drawCharacter() {
   const d = readScenes();
   if (!d.character_en) { err("‘주인공 모습’을 적어 주세요. 예: 노란 우비와 빨간 장화를 신은 하얀 아기 토끼 여자아이"); $("charIn").focus(); return; }
   if (d.scenes.some((s) => !s.ko)) { err("빈 장면이 있어요. 글을 채워 주세요."); return; }
+  // 부모 전용 보상형 광고 관문: 새 책 한 권당 한 번만 세고, 앱이 아니면 그냥 통과
+  // 요금제 관문(plans.js): 새 책이면 한 권을 세고, 이미 그린 주인공을 다시 그리면 '다시 그리기' 한도를 셈
+  let rerollVia = null;
+  if (!mk.credited) { const r = await beginNewBook(); if (!r.ok) return; mk.credited = true; mk.creditVia = r.via; mk.bookId = "d" + Date.now() + "-" + rnd(); }
+  else if (mk.charBlob) { const r = await beginReroll(mk.bookId); if (!r.ok) return; rerollVia = r.via; }
   const t = await token();
   $("charWrap").hidden = false; $("panelWrap").hidden = true;
   $("btnCharOk").disabled = true; $("btnCharAgain").disabled = true; $("btnChar").disabled = true;
@@ -95,6 +103,8 @@ async function drawCharacter() {
     $("charState").className = "slot-state ok"; $("charState").textContent = "마음에 들면 ‘이 주인공으로 정하기’, 아니면 ‘다시 그리기’를 눌러 주세요.";
     $("btnCharOk").disabled = false;
   } catch (e) {
+    if (rerollVia) refundReroll(mk.bookId, rerollVia);                            // 다시 그리기가 실패하면 그 횟수를 돌려줌
+    else if (!mk.charBlob && mk.credited) { mk.credited = false; refundNewBook(mk.creditVia); } // 한 장도 못 그렸으면 한 권을 돌려줌
     $("charState").className = "slot-state bad";
     $("charState").textContent = (e.name === "AbortError" ? "멈췄어요." : e.message) + " ‘다시 그리기’를 눌러 주세요.";
   } finally { $("btnCharAgain").disabled = false; $("btnChar").disabled = false; }
@@ -247,6 +257,7 @@ export async function openViewer(id) {
     tr.append(sec);
   });
   $("vTiming").textContent = b.timingMode === "timestamps" ? "" : "소리 구간은 글자 수 비율로 나눈 대략치예요.";
+  $("vPdf").parentElement.hidden = !!b.sample; $("vPdfNote").textContent = ""; $("vPdf").lastElementChild.hidden = hasFeature("pdf");
   $("vMovie").hidden = b.sample || (document.body.classList.contains("child") && !b.movie);
   $("viewer").hidden = false; document.body.classList.add("noscroll");
   tr.scrollLeft = 0; setPage(0, false); updateAutoBtn();
@@ -292,7 +303,7 @@ function showMovie() {
   if (M.url) { URL.revokeObjectURL(M.url); M.url = ""; }
   if (mv) {
     M.url = URL.createObjectURL(mv.blob); vid.src = M.url + "#t=0.8"; /* 첫 화면이 어둡지 않게 */ vid.hidden = false; $("mEmpty").hidden = true;
-    $("mInfo").textContent = `${mv.ext.toUpperCase()} · ${fmtSize(mv.blob.size)}`;
+    $("mInfo").textContent = `${mv.ext.toUpperCase()} · ${fmtSize(mv.blob.size)}` + (mv.watermark ? " · 작은 표시 있음" : "");
     $("mMake").textContent = "다시 만들기"; $("mShare").hidden = false; $("mSubs").checked = mv.subtitles !== false;
   } else {
     vid.removeAttribute("src"); vid.hidden = true; $("mEmpty").hidden = false; $("mInfo").textContent = "";
@@ -316,9 +327,10 @@ async function doMakeMovie() {
   $("mNote").textContent = "영상을 만드는 중… 화면을 켜 둔 채로 기다려 주세요.";
   const t0 = performance.now();
   try {
-    const res = await makeMovie(book, { subtitles: $("mSubs").checked, night: document.documentElement.dataset.theme === "night" },
+    const wm = showWatermark();   // 무료 요금제: 영상 한쪽 구석에 작은 ‘StoryVoice’
+    const res = await makeMovie(book, { subtitles: $("mSubs").checked, night: document.documentElement.dataset.theme === "night", watermark: wm },
       (f) => { $("mProg").value = f; $("mNote").textContent = `영상을 만드는 중… ${Math.round(f * 100)}%`; }, M.abort.signal);
-    book.movie = { blob: res.blob, mime: res.mime, ext: res.ext, engine: res.engine, subtitles: $("mSubs").checked, createdAt: Date.now() };
+    book.movie = { blob: res.blob, mime: res.mime, ext: res.ext, engine: res.engine, subtitles: $("mSubs").checked, watermark: wm, createdAt: Date.now() };
     await saveBook(book); persist();
     showMovie(); renderLibrary();
     $("mNote").textContent = `다 만들었어요! (${((performance.now() - t0) / 1000).toFixed(0)}초 · ${res.ext.toUpperCase()}) 이 기기에 저장돼서 아이 모드에서도 볼 수 있어요. ‘저장·공유’로 갤러리·카톡 등에 보낼 수 있어요.`;
@@ -327,6 +339,17 @@ async function doMakeMovie() {
   } finally {
     M.abort = null; $("mMake").disabled = false; $("mShare").disabled = false; $("mCancel").hidden = true; $("mProg").hidden = true;
   }
+}
+async function doPdf() {
+  if (!V.book || V.book.sample || document.body.classList.contains("child")) return;
+  if (!hasFeature("pdf")) { $("vPdfNote").textContent = "PDF 저장은 Pro 요금제에서 쓸 수 있어요."; document.dispatchEvent(new CustomEvent("sv-open-plans")); return; }
+  $("vPdf").disabled = true; $("vPdfNote").textContent = "PDF를 만드는 중… (몇 초)";
+  try {
+    const { blob, pages } = await makeBookPdf(V.book);
+    const r = await shareMovie(V.book, { blob, mime: "application/pdf", ext: "pdf" });
+    $("vPdfNote").textContent = `PDF ${pages}쪽을 ${r === "downloaded" ? "내려받았어요." : r === "shared" ? "공유 창으로 열었어요." : "만들었어요."}`;
+  } catch (e) { $("vPdfNote").textContent = "PDF를 만들지 못했어요: " + (e.message || e); }
+  finally { $("vPdf").disabled = false; }
 }
 async function doShareMovie() {
   if (!V.book || !V.book.movie) return;
@@ -348,6 +371,7 @@ export function applyChild(on) {
 
 export function initBook(c) {
   ctx = c;
+  initPlans({ askPin: c.askPin, hasOwnKeys: async () => !!(await c.loadKey("hf").catch(() => "")) });
   $("btnSplit").onclick = doSplit;
   $("btnChar").onclick = drawCharacter;
   $("btnCharAgain").onclick = drawCharacter;
@@ -355,10 +379,15 @@ export function initBook(c) {
   $("btnStop").onclick = () => mk.abort && mk.abort.abort();
   $("btnRetryAll").onclick = () => runPanels();
   $("btnSaveBook").onclick = saveCurrent;
-  $("panelGrid").onclick = (e) => {
+  $("panelGrid").onclick = async (e) => {
     const b = e.target.closest(".redo"); if (!b || mk.running) return;
-    const i = +b.dataset.i; if (mk.panels[i].status === "ok") mk.panels[i].seedBump++;
-    runPanels(i);
+    const i = +b.dataset.i; let via = null;
+    if (mk.panels[i].status === "ok") {            // 잘 그려진 장면을 다시 그리는 것만 ‘다시 그리기’로 셈(실패 장면 재시도는 안 셈)
+      const r = await beginReroll(mk.bookId || "d0"); if (!r.ok || mk.running) { if (r.ok) refundReroll(mk.bookId || "d0", r.via); return; }
+      via = r.via; mk.panels[i].seedBump++;
+    }
+    await runPanels(i);
+    if (via && mk.panels[i].status !== "ok") refundReroll(mk.bookId || "d0", via);
   };
   $("bookList").onclick = async (e) => {
     const o = e.target.closest(".book-open"); if (o) return openViewer(o.dataset.id);
@@ -369,6 +398,7 @@ export function initBook(c) {
   };
   $("vClose").onclick = closeViewer;
   $("vMovie").onclick = openMovie;
+  $("vPdf").onclick = doPdf;
   $("mClose").onclick = closeMovie;
   $("mMake").onclick = doMakeMovie;
   $("mShare").onclick = doShareMovie;
