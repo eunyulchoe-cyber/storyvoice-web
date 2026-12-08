@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StoryVoice 개인정보처리방침</title><meta name="robots" content="index,follow">
+<style>
+:root{--bg:#FFF8EE;--ink:#3B2F2A;--muted:#7A6458;--line:#EADBC4;--btn:#B84F37;--paper:#FBEFD9}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:28px;line-height:1.3;margin:.2em 0 .1em}h2{font-size:20px;margin:2em 0 .4em;padding-top:.6em;border-top:1px solid var(--line)}
+p,li{margin:.5em 0}ul{padding-left:1.3em}a{color:var(--btn)}
+.meta{color:var(--muted);font-size:14px}.lang{float:right;font-size:14px}
+.box{background:var(--paper);border-radius:12px;padding:14px 16px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--paper)}
+.ph{background:#FFE9A8;border-radius:4px;padding:0 4px;font-weight:700}
+@media(max-width:560px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{margin-bottom:10px;border:1px solid var(--line);border-radius:8px}td{border:0;border-bottom:1px solid var(--line)}}
+</style>
+</head><body><main>
+<a class="lang" href="privacy-en.html" hreflang="en">English</a>
+<h1>StoryVoice 개인정보처리방침</h1>
+<p class="meta">시행일: 2026년 12월 9일 · 대상: StoryVoice 앱(Android)과 웹(PWA)</p>
+
+<div class="box"><b>한눈에 보기</b>
+<ul>
+<li>StoryVoice에는 <b>회원가입도 로그인도 없고, 운영자가 운영하는 서버도 없습니다.</b> 운영자는 여러분의 녹음, 글, 그림, 키를 받지도 저장하지도 않습니다. 예외는 부모가 &lsquo;그림 신고하기&rsquo;를 직접 눌러 보내는 신고뿐입니다(4항).</li>
+<li>녹음과 그림책은 <b>이 기기 안에만</b> 저장됩니다.</li>
+<li>오디오는 부모가 <b>직접 고른 온라인 받아쓰기(Groq 등)</b>를 쓸 때만, <b>부모 본인의 키</b>로 기기에서 그 회사로 바로 전송됩니다. 기기 안 받아쓰기를 고르면 오디오는 기기 밖으로 나가지 않습니다.</li>
+<li>광고는 Android 앱의 <b>부모 모드에서 부모가 직접 눌렀을 때만</b>, 맞춤 설정이 없는 광고(Google AdMob)로 나옵니다. 아이 화면에는 광고가 없고, 광고 ID(Advertising ID)는 쓰지 않습니다.</li>
+</ul></div>
+
+<h2>1. 운영자와 연락처</h2>
+<p>StoryVoice는 개인 개발자가 운영합니다. 개인정보 보호 문의와 요청은 아래로 보내 주세요.</p>
+<p>연락처 이메일: <span class="ph">[연락처 이메일]</span></p>
+
+<h2>2. StoryVoice가 하는 일</h2>
+<p>부모가 아이가 들려준 이야기(또는 부모가 읽어 준 글)를 녹음하면, 앱이 글로 옮기고 8장면으로 나눠 그림을 그려 8컷 그림책과 짧은 영상으로 만들어 줍니다. 계정이 없기 때문에 이름, 이메일, 전화번호, 생년월일 같은 정보를 입력받지 않습니다.</p>
+
+<h2>3. 이 기기에만 저장되는 정보</h2>
+<p>아래 정보는 이 기기의 앱 저장 공간(IndexedDB, localStorage)에만 저장되며 운영자에게 전송되지 않습니다.</p>
+<ul>
+<li><b>녹음(음성)</b>: 마이크 권한을 허용하면 앱 안에서 녹음합니다. 완성한 그림책에는 읽어 주기용 녹음이 함께 저장됩니다. 아이의 목소리가 담겨 있을 수 있습니다.</li>
+<li><b>글과 그림</b>: 받아쓴 글, 장면 설명, 만들어진 그림, 완성한 그림책, 영상·PDF</li>
+<li><b>설정</b>: 부모 PIN, 낮/밤 테마, 아이 모드, 오늘 만든 권수 같은 사용 횟수, 광고 시청 횟수</li>
+<li><b>키(Groq, Hugging Face, 선택 시 OpenAI·xAI)</b>: AES-GCM으로 암호화해 저장하며, 암호화 키는 꺼낼 수 없는(non-extractable) 형태로 기기 안에만 있습니다. 앱 백업(allowBackup)은 꺼져 있어 클라우드 백업으로 올라가지 않습니다.</li>
+</ul>
+<p>위치, 연락처, 사진첩, 카메라 정보는 요청하거나 수집하지 않습니다. 앱이 요청하는 권한은 인터넷과 마이크(녹음)뿐입니다.</p>
+
+<h2>4. 기기 밖으로 나가는 정보와 받는 곳</h2>
+<p>모두 <b>부모가 기능을 직접 실행할 때</b>, 부모 본인의 키로, HTTPS로 기기에서 아래 회사로 바로 전송됩니다. 운영자는 이 전송을 중계하거나 볼 수 없습니다. 각 회사는 자체 정책에 따라 데이터를 처리하며, 그 회사에 만든 계정의 이용 약관과 개인정보처리방침이 적용됩니다.</p>
+<table><thead><tr><th>받는 곳</th><th>보내는 정보</th><th>언제</th><th>목적</th></tr></thead><tbody>
+<tr><td>Groq (api.groq.com, 미국)</td><td>녹음 오디오 · 받아쓴 글</td><td>받아쓰기에서 Groq를 고르고 Groq 키를 넣었을 때 · 장면 나누기를 실행할 때</td><td>음성을 글로 바꾸기, 이야기를 8장면과 그림 설명으로 나누기</td></tr>
+<tr><td>OpenAI (api.openai.com) 또는 xAI (api.x.ai)</td><td>녹음 오디오</td><td>부모가 받아쓰기 방법으로 OpenAI나 xAI를 고르고 자신의 키를 넣었을 때만(선택, 유료 키)</td><td>음성을 글로 바꾸기</td></tr>
+<tr><td>Hugging Face (huggingface.co와 공개 그림 서버 Space black-forest-labs-flux-2-klein-4b.hf.space)</td><td>장면 그림 설명(영어 문장), 기준이 되는 캐릭터 그림, Hugging Face 토큰</td><td>그림을 그릴 때 · 키 확인을 눌렀을 때(토큰으로 계정 이름 조회)</td><td>그림 생성(FLUX.2 klein)</td></tr>
+<tr><td>jsDelivr(cdn.jsdelivr.net)와 Hugging Face 모델 저장소</td><td>없음(앱이 파일을 내려받을 때 기기의 IP 주소가 상대 서버에 보임)</td><td>&lsquo;기기 안에서&rsquo; 받아쓰기를 처음 쓸 때 받아쓰기 엔진과 모델 파일(약 80~250MB)을 내려받음</td><td>기기 안 받아쓰기 준비. 이후 오디오는 기기 밖으로 나가지 않음</td></tr>
+<tr><td>운영자(그림 신고 접수, Google Forms 사용)</td><td>부모가 고른 신고 사유, 부모가 쓴 설명(선택), 신고한 쪽의 그림 설명(영어 문장), 앱 버전과 쪽 번호. 그림 파일과 녹음은 보내지 않음</td><td>부모가 그림 보기 화면에서 &lsquo;이 그림 신고하기&rsquo;를 눌러 보냈을 때만</td><td>AI가 만든 그림의 문제를 확인하고 안전하게 고치기</td></tr>
+<tr><td>Google AdMob (Android 앱만)</td><td>아래 5항 참고</td><td>부모 모드에서 부모가 &lsquo;광고 보기&rsquo;를 눌렀을 때</td><td>보상형 광고 표시</td></tr>
+</tbody></table>
+<p>키를 넣지 않으면 키가 필요한 온라인 전송은 일어나지 않습니다. 기기 안 받아쓰기를 고르면 녹음 오디오는 기기 안에서만 처리됩니다. Android 앱은 화면과 글꼴이 앱 안에 들어 있어, 앱을 여는 것만으로는 외부 서버에 연결하지 않습니다. 웹 버전은 GitHub Pages에서 파일을 내려받으므로 GitHub에 IP 주소 등 접속 기록이 남을 수 있습니다.</p>
+<p>공개 그림 서버(Hugging Face Space)는 제3자가 운영하는 공개 데모이므로, 그림 설명과 기준 그림이 그 서비스의 정책에 따라 처리될 수 있습니다. 이름, 연락처, 사는 곳 같은 개인 정보는 이야기에 넣지 않기를 권합니다.</p>
+<p>그림책이나 영상, PDF를 다른 앱으로 공유하는 것은 부모가 공유 화면에서 직접 고른 경우에만 일어나며, 그 뒤의 처리는 받는 앱의 정책을 따릅니다.</p>
+
+<h2>5. 광고 (Google AdMob)</h2>
+<ul>
+<li>광고는 <b>Android 앱에서만</b>, 부모 PIN을 거친 <b>부모 모드</b>에서 부모가 직접 &lsquo;광고 보기&rsquo;를 눌렀을 때만 나옵니다. 아이 화면과 아이 모드에서는 광고가 나오지 않습니다. 웹 버전에는 광고가 없습니다.</li>
+<li>광고는 <b>어린이 대상 서비스로 처리(Tag for Child-Directed Treatment)</b>하고, 미성년 사용자 대상(Tag for Under the Age of Consent) 설정과 <b>맞춤 광고 없음(non-personalized)</b>, 광고 콘텐츠 등급은 전체 이용가(G)로 제한합니다. 앱은 <b>Android 광고 ID(Advertising ID)를 사용하거나 요청하지 않습니다</b>(관련 권한을 앱에서 제거).</li>
+<li>광고 SDK는 부모가 처음 &lsquo;광고 보기&rsquo;를 누를 때 시작합니다. 그 전에는 광고 서버에 연결하지 않습니다.</li>
+<li>Google 설명에 따르면 Google Mobile Ads SDK는 광고 제공, 분석, 부정 사용 방지를 위해 IP 주소, 광고 상호작용(시청·탭), 진단 정보(충돌 기록, 성능), 기기 식별 정보 등을 자동으로 수집할 수 있습니다. 어린이 대상 설정에서는 맞춤 광고와 리마케팅을 하지 않습니다. 자세한 내용: <a href="https://policies.google.com/technologies/ads" rel="noopener">policies.google.com/technologies/ads</a></li>
+<li>StoryVoice 테스트 기간에는 Google이 제공하는 <b>테스트 광고</b>만 표시됩니다.</li>
+</ul>
+
+<h2>6. 어린이의 개인정보 (대한민국 개인정보 보호법 제22조의2 등)</h2>
+<ul>
+<li>StoryVoice는 <b>부모(법정대리인)가 조작</b>하고 아이는 완성된 그림책을 보는 방식으로 설계되었습니다. 앱은 어린이에게 이름, 연락처, 생년월일 등 개인정보를 입력하도록 요구하지 않으며, 광고·결제·요금제 화면은 부모 PIN 뒤에만 있습니다.</li>
+<li>운영자는 서버가 없고, 부모가 직접 보내는 그림 신고(이름·연락처를 받지 않으며 아동 정보를 묻지 않음)를 제외하면 어떤 정보도 받지 않으므로 <b>14세 미만 아동의 개인정보를 수집·보관·이용·제공하지 않습니다.</b> 녹음에 아이의 목소리가 담길 수 있지만 녹음은 기기 안에 남고, 4항의 온라인 받아쓰기를 부모가 직접 선택해 실행한 때에만 부모의 키로 해당 회사에 전송됩니다. 14세 미만 아동의 목소리를 외부 서비스로 보내는 일은 법정대리인인 부모가 판단해 직접 실행하는 것입니다. 걱정되면 &lsquo;기기 안에서&rsquo; 받아쓰기를 고르세요.</li>
+<li>Google Play 가족 정책과 미국 COPPA, EU GDPR 등 어린이 관련 법령의 취지에 맞춰 광고 설정을 어린이 대상으로 하고 광고 ID를 쓰지 않습니다.</li>
+<li>법정대리인은 언제든 이 기기에서 저장된 모든 정보를 직접 지울 수 있습니다(아래 7항).</li>
+</ul>
+
+<h2>7. 보관 기간과 삭제</h2>
+<ul>
+<li>정보는 부모가 지우거나 앱을 삭제할 때까지 이 기기에만 남습니다.</li>
+<li><b>그림책 하나 지우기</b>: 그림책 목록에서 삭제합니다.</li>
+<li><b>키만 지우기</b>: 앱의 부모 설정 → &lsquo;키 모두 지우기&rsquo;</li>
+<li><b>모든 데이터 지우기</b>: 부모 설정 → &lsquo;이 기기의 모든 데이터 지우기&rsquo;(두 번 눌러 확인). 그림책, 녹음, 키, PIN, 설정이 지워집니다.</li>
+<li><b>앱 삭제</b>: Android 설정에서 앱을 삭제하면 앱이 저장한 정보가 모두 지워집니다. 브라우저(웹)에서 쓴 경우에는 사이트 데이터를 지우면 됩니다.</li>
+<li>Groq, Hugging Face, OpenAI, xAI, Google에 이미 전송된 정보는 그 회사의 보관·삭제 정책을 따르며, 해당 회사에 직접 요청해야 합니다. 부모가 만든 그 회사 계정에서 삭제하거나 키를 폐기할 수 있습니다.</li>
+</ul>
+
+<h2>8. 개인정보 처리 항목 요약</h2>
+<table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
+<tr><td>운영자가 수집하는 개인정보</td><td>없음 (서버 없음, 회원가입 없음). 부모가 직접 보내는 그림 신고에는 이름·연락처를 받지 않으며, 설명란에 개인정보를 적지 않도록 안내합니다</td></tr>
+<tr><td>처리 목적</td><td>기기 안에서 그림책을 만들고 보여 주기. 부모가 선택한 외부 서비스 호출은 4항 참고</td></tr>
+<tr><td>보유·이용 기간</td><td>부모가 삭제하거나 앱을 삭제할 때까지, 이 기기에서만</td></tr>
+<tr><td>제3자 제공·국외 전송</td><td>운영자는 제공하지 않음. 부모가 직접 실행한 때에만 기기에서 Groq·Hugging Face(미국), OpenAI·xAI(미국), Google AdMob(미국 등)으로 전송될 수 있음</td></tr>
+<tr><td>안전성 확보 조치</td><td>키 암호화 저장, 전송은 HTTPS, 부모 PIN, 클라우드 백업 끔, 광고 ID 미사용</td></tr>
+<tr><td>개인정보 보호책임자</td><td>운영자 (연락처 이메일: <span class="ph">[연락처 이메일]</span>)</td></tr>
+</tbody></table>
+
+<h2>9. 이용자의 권리</h2>
+<p>운영자는 개인정보를 보유하지 않으므로 열람·정정·삭제 요구는 이 기기 안에서 직접 하실 수 있습니다(7항). 그 밖의 문의와 요청은 위 연락처로 보내 주세요. 개인정보 침해 신고·상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr)에서도 할 수 있습니다.</p>
+
+<h2>10. 이 방침의 변경</h2>
+<p>앱이 다루는 정보나 연결하는 서비스가 바뀌면 이 페이지를 고치고 시행일을 새로 적습니다. 중요한 변경은 앱 업데이트 안내에도 적겠습니다.</p>
+<p class="meta">English version: <a href="privacy-en.html">privacy-en.html</a></p>
+</main></body></html>

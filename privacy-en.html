@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StoryVoice Privacy Policy</title><meta name="robots" content="index,follow">
+<style>
+:root{--bg:#FFF8EE;--ink:#3B2F2A;--muted:#7A6458;--line:#EADBC4;--btn:#B84F37;--paper:#FBEFD9}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:28px;line-height:1.3;margin:.2em 0 .1em}h2{font-size:20px;margin:2em 0 .4em;padding-top:.6em;border-top:1px solid var(--line)}
+p,li{margin:.5em 0}ul{padding-left:1.3em}a{color:var(--btn)}
+.meta{color:var(--muted);font-size:14px}.lang{float:right;font-size:14px}
+.box{background:var(--paper);border-radius:12px;padding:14px 16px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--paper)}
+.ph{background:#FFE9A8;border-radius:4px;padding:0 4px;font-weight:700}
+@media(max-width:560px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{margin-bottom:10px;border:1px solid var(--line);border-radius:8px}td{border:0;border-bottom:1px solid var(--line)}}
+</style>
+</head><body><main>
+<a class="lang" href="privacy.html" hreflang="ko">한국어</a>
+<h1>StoryVoice Privacy Policy</h1>
+<p class="meta">Effective: December 9, 2026 · Applies to the StoryVoice Android app and web app (PWA)</p>
+
+<div class="box"><b>In short</b>
+<ul>
+<li>StoryVoice has <b>no accounts, no sign-in, and no server operated by us.</b> We never receive or store your recordings, text, pictures, or keys. The only exception is a report a parent chooses to send with "Report this picture" (section 4).</li>
+<li>Recordings and picture books are stored <b>only on your device</b>.</li>
+<li>Audio is sent off the device <b>only if a parent chooses an online transcription option</b> (such as Groq), using <b>the parent's own key</b>, directly from the device to that company. If you choose on-device transcription, audio never leaves the device.</li>
+<li>Ads (Google AdMob) appear only in the Android app's <b>parent mode, only when a parent taps to watch one</b>, and are non-personalized. There are no ads on the child's screens, and the app does not use the Advertising ID.</li>
+</ul></div>
+
+<h2>1. Who we are and how to contact us</h2>
+<p>StoryVoice is run by an individual developer. Send privacy questions and requests to:</p>
+<p>Contact email: <span class="ph">[연락처 이메일]</span></p>
+
+<h2>2. What StoryVoice does</h2>
+<p>A parent records a story (told by a child, or read aloud by the parent). The app turns it into text, splits it into 8 scenes, draws pictures, and assembles an 8-panel picture book and a short movie. There are no accounts, so the app does not ask for a name, email address, phone number, or date of birth.</p>
+
+<h2>3. What is stored only on your device</h2>
+<p>This information stays in the app's storage on your device (IndexedDB and localStorage) and is not sent to us.</p>
+<ul>
+<li><b>Recordings (voice)</b>: recorded inside the app once you grant microphone permission. A finished picture book keeps its narration recording for playback. A recording may contain a child's voice.</li>
+<li><b>Text and pictures</b>: transcribed text, scene descriptions, generated pictures, finished books, movies and PDFs.</li>
+<li><b>Settings</b>: parent PIN, day/night theme, child mode, usage counters (such as books made today), and ad-view counts.</li>
+<li><b>Keys (Groq, Hugging Face, and optionally OpenAI and xAI)</b>: stored encrypted with AES-GCM; the encryption key is non-extractable and exists only on the device. App backup (allowBackup) is turned off, so this data is not uploaded to cloud backups.</li>
+</ul>
+<p>The app does not request or collect location, contacts, photos, or camera data. Its only permissions are Internet and Microphone (for recording).</p>
+
+<h2>4. What leaves the device, and who receives it</h2>
+<p>Each of these happens <b>only when a parent runs the feature</b>, using the parent's own key, over HTTPS, directly from the device to the company below. We cannot relay or see these transfers. Each company handles data under its own terms and privacy policy.</p>
+<table><thead><tr><th>Recipient</th><th>What is sent</th><th>When</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Groq (api.groq.com, USA)</td><td>Recorded audio · transcribed text</td><td>When Groq is selected for transcription and a Groq key is saved · when scene splitting runs</td><td>Speech to text; splitting the story into 8 scenes and picture prompts</td></tr>
+<tr><td>OpenAI (api.openai.com) or xAI (api.x.ai)</td><td>Recorded audio</td><td>Only if the parent selects OpenAI or xAI for transcription and saves their own key (optional, paid keys)</td><td>Speech to text</td></tr>
+<tr><td>Hugging Face (huggingface.co and the public image Space black-forest-labs-flux-2-klein-4b.hf.space)</td><td>Scene picture prompts (English sentences), the character reference picture, and the Hugging Face token</td><td>When pictures are drawn · when "check keys" is tapped (token is used to look up the account name)</td><td>Image generation (FLUX.2 klein)</td></tr>
+<tr><td>jsDelivr (cdn.jsdelivr.net) and Hugging Face model hosting</td><td>Nothing from you (the server sees the device's IP address when the app downloads files)</td><td>The first time on-device transcription is used, the app downloads the transcription engine and model files (about 80–250 MB)</td><td>Set up on-device transcription; afterwards audio does not leave the device</td></tr>
+<tr><td>The operator (picture reports, collected with Google Forms)</td><td>The reason the parent picked, the parent's optional note, the English picture prompt of the reported page, app version and page number. Picture files and recordings are not sent</td><td>Only when a parent taps "Report this picture" in the book viewer and sends it</td><td>Look into problems with AI-made pictures and make the app safer</td></tr>
+<tr><td>Google AdMob (Android app only)</td><td>See section 5</td><td>In parent mode, when a parent taps to watch an ad</td><td>Show a rewarded ad</td></tr>
+</tbody></table>
+<p>Without keys, the online transfers that need a key do not happen. With on-device transcription, recorded audio is processed only on the device. In the Android app, screens and fonts are bundled, so simply opening the app does not contact any outside server. The web version downloads its files from GitHub Pages, so GitHub may log the visitor's IP address.</p>
+<p>The public image Space is a public demo operated by a third party, so prompts and the reference picture may be handled under that service's policies. We recommend not putting names, contact details, or addresses into stories.</p>
+<p>Sharing a book, movie or PDF to another app happens only when a parent picks that app in the share sheet; the receiving app's policy applies after that.</p>
+
+<h2>5. Ads (Google AdMob)</h2>
+<ul>
+<li>Ads appear <b>only in the Android app</b>, only in <b>parent mode</b> (behind the parent PIN), and only when a parent taps to watch one. They never appear on the child's screens or in child mode. The web version has no ads.</li>
+<li>Ad requests are marked <b>child-directed (Tag for Child-Directed Treatment)</b> and as under the age of consent, are <b>non-personalized</b>, and are limited to the "G" (general audiences) content rating. The app <b>does not use or request the Android Advertising ID</b> (the permissions are removed from the app).</li>
+<li>The ads SDK starts only when a parent first taps to watch an ad. Before that, the app does not contact ad servers.</li>
+<li>According to Google, the Google Mobile Ads SDK may automatically collect IP address, ad interactions (views, taps), diagnostic information (crash logs, performance), and device identifiers for advertising, analytics, and fraud prevention. With child-directed settings, no personalized ads or remarketing are served. More: <a href="https://policies.google.com/technologies/ads" rel="noopener">policies.google.com/technologies/ads</a></li>
+<li>During StoryVoice testing, only Google-provided <b>test ads</b> are shown.</li>
+</ul>
+
+<h2>6. Children's privacy</h2>
+<ul>
+<li>StoryVoice is designed to be operated by a <b>parent or legal guardian</b>; the child views finished picture books. The app does not require children to enter personal information, and the ad, plan, and billing screens are behind the parent PIN.</li>
+<li>Because we run no server and, apart from picture reports a parent sends (which do not ask for a name or contact details, and no information about the child), receive no data, <b>we do not collect, keep, use, or share personal information from children under 14 (Korea's PIPA) or under 13 (US COPPA).</b> A recording may contain a child's voice, but it stays on the device and is sent to a company in section 4 only when a parent chooses and runs an online transcription option with their own key. If this concerns you, choose on-device transcription.</li>
+<li>Ads are configured as child-directed and the Advertising ID is not used, in line with the Google Play Families Policy, COPPA, and the GDPR.</li>
+<li>A parent or guardian can erase everything stored on the device at any time (section 7).</li>
+</ul>
+
+<h2>7. Retention and deletion</h2>
+<ul>
+<li>Information stays only on the device until a parent deletes it or uninstalls the app.</li>
+<li><b>Delete one book</b>: delete it from the book list.</li>
+<li><b>Delete keys only</b>: Parent settings → "Delete all keys".</li>
+<li><b>Delete all data</b>: Parent settings → "Erase all data on this device" (tap twice to confirm). Books, recordings, keys, PIN and settings are erased.</li>
+<li><b>Uninstall</b>: uninstalling the app in Android settings removes everything the app stored. If you used the web version, clear the site's data in your browser.</li>
+<li>Information already sent to Groq, Hugging Face, OpenAI, xAI or Google is governed by that company's retention and deletion policy; contact them directly. A parent can delete the account or revoke the key they created there.</li>
+</ul>
+
+<h2>8. Summary table</h2>
+<table><thead><tr><th>Item</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Personal information collected by the operator</td><td>None (no server, no accounts). Picture reports a parent sends do not ask for a name or contact details, and the note field tells parents not to enter personal information</td></tr>
+<tr><td>Purpose of processing</td><td>Making and showing picture books on the device; external services the parent chooses are listed in section 4</td></tr>
+<tr><td>Retention</td><td>Until a parent deletes it or uninstalls the app, on the device only</td></tr>
+<tr><td>Sharing / cross-border transfer</td><td>None by the operator. Only when a parent runs a feature, data goes from the device to Groq and Hugging Face (USA), OpenAI and xAI (USA), or Google AdMob (USA and other countries)</td></tr>
+<tr><td>Safeguards</td><td>Encrypted key storage, HTTPS for transfers, parent PIN, cloud backup off, no Advertising ID</td></tr>
+<tr><td>Privacy contact</td><td>The operator (email: <span class="ph">[연락처 이메일]</span>)</td></tr>
+</tbody></table>
+
+<h2>9. Your rights</h2>
+<p>Because we hold no personal information, you can view, correct, and delete everything directly on your device (section 7). For other questions or requests, use the contact above. In Korea you may also contact the Personal Information Infringement Report Center (dial 118, privacy.kisa.or.kr).</p>
+
+<h2>10. Changes to this policy</h2>
+<p>If the information the app handles or the services it connects to change, we will update this page and its effective date, and note significant changes in the app update notes.</p>
+<p class="meta">한국어 버전: <a href="privacy.html">privacy.html</a></p>
+</main></body></html>
